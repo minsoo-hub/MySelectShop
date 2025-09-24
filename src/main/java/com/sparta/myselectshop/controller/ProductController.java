@@ -20,12 +20,18 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping("/products")
-    public ProductResponseDto createProduct(@RequestBody ProductRequestDto requestDto, @AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ProductResponseDto createProduct(
+            @RequestBody ProductRequestDto requestDto,
+            @AuthenticationPrincipal UserDetailsImpl userDetails
+    ) {
         return productService.createProduct(requestDto,userDetails.getUser());
     }
 
     @PutMapping("/products/{id}")
-    public ProductResponseDto updateProduct(@PathVariable Long id, @RequestBody ProductMypriceRequestDto requestDto) {
+    public ProductResponseDto updateProduct(
+            @PathVariable Long id,
+            @RequestBody ProductMypriceRequestDto requestDto
+    ) {
         return productService.updateProduct(id, requestDto);
     }
 
@@ -39,5 +45,14 @@ public class ProductController {
         return productService.getProducts(
                 userDetails.getUser(), page-1, size, sortBy, isAsc
         );
+    }
+
+    @PostMapping("/products/{productId}/folder")
+    public void addFolder(
+            @PathVariable Long productId,
+            @RequestParam Long folderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails
+    ) {
+        productService.addFolder(productId, folderId, userDetails.getUser());
     }
 }

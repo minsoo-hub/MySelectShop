@@ -13,4 +13,5 @@ public interface FolderRepository extends JpaRepository<Folder, Long> {
 
     List<Folder> findAllByUser(User user);
 
+    List<Folder> findByName(String name);
 }
